@@ -144,7 +144,7 @@ export function HomePage({onNavigate}: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-md bg-[#DFC48C] text-[#120F0E] font-medium text-sm tracking-wide hover:bg-[#FBF9F5] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-md bg-[#4A1525] text-[#FBF9F5] border border-[#C6A25E]/40 font-medium text-sm tracking-wide hover:bg-[#5E1C30] transition-colors cursor-pointer"
               >
                 <span>Plan Your Wedding</span>
                 <ArrowRight className="w-4 h-4" />
@@ -497,7 +497,7 @@ export function HomePage({onNavigate}: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
-                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-md bg-[#DFC48C] text-[#120F0E] font-semibold text-sm tracking-wide hover:bg-[#FBF9F5] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-md bg-[#4A1525] text-[#FBF9F5] border border-[#C6A25E]/40 font-semibold text-sm tracking-wide hover:bg-[#5E1C30] transition-colors cursor-pointer"
               >
                 <span>Contact Us</span>
                 <ArrowRight className="w-4 h-4" />

@@ -121,7 +121,7 @@ export function ServicesPage({onNavigate}: ServicesPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('/contact', 'Complete Wedding Planning')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-[#DFC48C] text-[#120F0E] text-sm font-semibold hover:bg-[#FBF9F5] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-[#4A1525] text-[#FBF9F5] border border-[#C6A25E]/40 text-sm font-semibold hover:bg-[#5E1C30] transition-colors cursor-pointer"
                 >
                   <span>Request Custom Proposal</span>
                   <ArrowRight className="w-4 h-4" />

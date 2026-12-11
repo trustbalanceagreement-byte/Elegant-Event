@@ -129,7 +129,7 @@ export function Header({currentRoute, onNavigate, isHeroLightText}: HeaderProps)
               onClick={() => handleLinkClick('/contact')}
               className={`hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium tracking-wide rounded-md whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
                 overDark
-                  ? 'bg-[#DFC48C] text-[#120F0E] hover:bg-[#FBF9F5]'
+                  ? 'bg-[#4A1525] text-[#FBF9F5] border border-[#C6A25E]/40 hover:bg-[#5E1C30]'
                   : 'bg-[#4A1525] text-[#FBF9F5] hover:bg-[#2E0B16]'
               }`}
             >

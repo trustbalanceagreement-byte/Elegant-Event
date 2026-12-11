@@ -19,7 +19,13 @@ export default defineConfig(() => {
       {
         name: 'inject-og-origin',
         transformIndexHtml(html: string) {
-          return html.replaceAll('__OG_ORIGIN__', ogOrigin);
+          let result = html.replaceAll('__OG_ORIGIN__', ogOrigin);
+          if (!ogOrigin.startsWith('https://')) {
+            result = result
+              .replace(/\s*<meta\s+property="og:image:secure_url"[^>]*\/?>/gi, '')
+              .replace(/\s*<link\s+rel="canonical"[^>]*\/?>/gi, '');
+          }
+          return result;
         },
       },
       // Copies src/assets into dist/ so root-relative URLs like

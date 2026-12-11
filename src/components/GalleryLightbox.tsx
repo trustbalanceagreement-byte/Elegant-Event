@@ -61,7 +61,7 @@ export function GalleryLightbox({
             type="button"
             onClick={onClose}
             aria-label="Close lightbox"
-            className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#1C1715] border border-[#DFC48C]/40 text-[#FBF9F5] hover:bg-[#DFC48C] hover:text-[#120F0E] transition-colors cursor-pointer"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#1C1715] border border-[#DFC48C]/40 text-[#FBF9F5] hover:bg-[#4A1525] hover:text-[#FBF9F5] hover:border-[#C6A25E] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -76,7 +76,7 @@ export function GalleryLightbox({
                   onChangeIndex((activeIndex - 1 + items.length) % items.length);
                 }}
                 aria-label="Previous photograph"
-                className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#1C1715]/85 border border-[#DFC48C]/35 text-[#FBF9F5] hover:bg-[#DFC48C] hover:text-[#120F0E] transition-colors cursor-pointer"
+                className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#1C1715]/85 border border-[#DFC48C]/35 text-[#FBF9F5] hover:bg-[#4A1525] hover:text-[#FBF9F5] hover:border-[#C6A25E] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -87,7 +87,7 @@ export function GalleryLightbox({
                   onChangeIndex((activeIndex + 1) % items.length);
                 }}
                 aria-label="Next photograph"
-                className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#1C1715]/85 border border-[#DFC48C]/35 text-[#FBF9F5] hover:bg-[#DFC48C] hover:text-[#120F0E] transition-colors cursor-pointer"
+                className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#1C1715]/85 border border-[#DFC48C]/35 text-[#FBF9F5] hover:bg-[#4A1525] hover:text-[#FBF9F5] hover:border-[#C6A25E] transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>

@@ -1,4 +1,4 @@
-import {Clock, MapPin, Phone, Star} from 'lucide-react';
+import {Clock, MapPin, Phone} from 'lucide-react';
 import type {PageRoute} from '../types.ts';
 import {BRAND_INFO} from '../data/weddingData.ts';
 
@@ -36,14 +36,6 @@ export function Footer({onNavigate}: FooterProps) {
               Kalyani Simanta, and West Bengal with architectural florals, refined
               hospitality, and round-the-clock dedication.
             </p>
-            <div className="inline-flex items-center gap-2 pt-1 text-sm text-[#DFC48C]">
-              <div className="flex items-center gap-0.5" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((idx) => (
-                  <Star key={idx} className="w-3.5 h-3.5 fill-[#DFC48C] text-[#DFC48C]" />
-                ))}
-              </div>
-              <span className="font-medium tabular-nums">5.0 / 5.0 Google Rating</span>
-            </div>
           </div>
 
           {/* Contact Column */}
