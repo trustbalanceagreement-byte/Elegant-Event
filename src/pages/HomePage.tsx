@@ -79,7 +79,7 @@ export function HomePage({onNavigate}: HomePageProps) {
   return (
     <div>
       {/* A. HERO SECTION */}
-      <section className="relative min-h-[88vh] sm:min-h-screen flex items-end pb-10 sm:pb-24 pt-28 overflow-hidden bg-[#120F0E] text-[#FBF9F5]">
+      <section className="relative min-h-[92vh] sm:min-h-screen flex items-end pb-16 sm:pb-24 pt-28 overflow-hidden bg-[#120F0E] text-[#FBF9F5]">
         {/* Cinematic background image transitions */}
         <AnimatePresence mode="sync">
           <motion.div
@@ -112,24 +112,15 @@ export function HomePage({onNavigate}: HomePageProps) {
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8">
           <div className="max-w-3xl">
-            <h1 className="font-serif text-[2.2rem] sm:text-6xl lg:text-[4.25rem] font-medium leading-[1.08] sm:leading-[1.06] tracking-tight text-[#FBF9F5]">
+            <h1 className="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-medium leading-[1.06] tracking-tight text-[#FBF9F5]">
               Creating Timeless Weddings, Crafting Unforgettable Memories.
             </h1>
-
-            <motion.p
-              initial={prefersReduced ? false : {opacity: 0, y: 14}}
-              animate={{opacity: 1, y: 0}}
-              transition={{duration: 0.6, delay: 0.2}}
-              className="sm:hidden mt-3.5 text-sm leading-relaxed text-[#FBF9F5]/85 max-w-[30ch] line-clamp-3"
-            >
-              Bespoke wedding planning, floral mandaps &amp; receptions crafted in Kalyani, West Bengal.
-            </motion.p>
 
             <motion.p
               initial={prefersReduced ? false : {opacity: 0, y: 16}}
               animate={{opacity: 1, y: 0}}
               transition={{duration: 0.65, delay: 0.25}}
-              className="hidden sm:block mt-6 text-base sm:text-lg leading-relaxed text-[#FBF9F5]/85 max-w-2xl"
+              className="mt-6 text-base sm:text-lg leading-relaxed text-[#FBF9F5]/85 max-w-2xl"
             >
               Bespoke mandaps, chandelier-lit receptions, and serene end-to-end orchestration near
               Kalyani Simanta—crafted with artistry for families across West Bengal.
@@ -139,7 +130,7 @@ export function HomePage({onNavigate}: HomePageProps) {
               initial={prefersReduced ? false : {opacity: 0, y: 18}}
               animate={{opacity: 1, y: 0}}
               transition={{duration: 0.65, delay: 0.38}}
-              className="mt-6 sm:mt-8 flex flex-wrap items-center gap-4"
+              className="mt-8 flex flex-wrap items-center gap-4"
             >
               <button
                 type="button"
