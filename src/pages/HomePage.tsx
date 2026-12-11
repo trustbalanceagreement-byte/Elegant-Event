@@ -117,6 +117,15 @@ export function HomePage({onNavigate}: HomePageProps) {
             </h1>
 
             <motion.p
+              initial={prefersReduced ? false : {opacity: 0, y: 14}}
+              animate={{opacity: 1, y: 0}}
+              transition={{duration: 0.6, delay: 0.2}}
+              className="sm:hidden mt-3.5 text-sm leading-relaxed text-[#FBF9F5]/85 max-w-[30ch] line-clamp-3"
+            >
+              Bespoke wedding planning, floral mandaps &amp; receptions crafted in Kalyani, West Bengal.
+            </motion.p>
+
+            <motion.p
               initial={prefersReduced ? false : {opacity: 0, y: 16}}
               animate={{opacity: 1, y: 0}}
               transition={{duration: 0.65, delay: 0.25}}
