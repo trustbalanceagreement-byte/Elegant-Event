@@ -1,55 +1,28 @@
-import type {IncomingMessage, ServerResponse} from 'node:http';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-interface ApiRequest extends IncomingMessage {
-  body?: unknown;
-}
-
-interface EnquiryPayload {
-  customerName?: unknown;
-  phone?: unknown;
-  email?: unknown;
-  weddingDate?: unknown;
-  eventType?: unknown;
-  budget?: unknown;
-  message?: unknown;
-}
-
-interface StoredEnquiry {
-  id: string;
-  customerName: string;
-  phone: string;
-  email: string;
-  weddingDate: string;
-  eventType: string;
-  budget: string;
-  message: string;
-  submittedAt: string;
-}
-
-function sendJson(res: ServerResponse, statusCode: number, payload: unknown) {
+function sendJson(res, statusCode, payload) {
   res.statusCode = statusCode;
   res.setHeader('Content-Type', 'application/json');
   res.end(JSON.stringify(payload));
 }
 
-function sanitizeString(value: unknown, maxLength: number): string {
+function sanitizeString(value, maxLength) {
   if (typeof value !== 'string') return '';
   return value.trim().slice(0, maxLength);
 }
 
-function validateEnquiry(body: EnquiryPayload) {
-  const errors: Record<string, string> = {};
+function validateEnquiry(body) {
+  const errors = {};
 
-  const customerName = sanitizeString(body.customerName, 120);
-  const phone = sanitizeString(body.phone, 30);
-  const email = sanitizeString(body.email, 160);
-  const weddingDate = sanitizeString(body.weddingDate, 40);
-  const eventType = sanitizeString(body.eventType, 100);
-  const budget = sanitizeString(body.budget, 80);
-  const message = sanitizeString(body.message, 2500);
+  const customerName = sanitizeString(body?.customerName, 120);
+  const phone = sanitizeString(body?.phone, 30);
+  const email = sanitizeString(body?.email, 160);
+  const weddingDate = sanitizeString(body?.weddingDate, 40);
+  const eventType = sanitizeString(body?.eventType, 100);
+  const budget = sanitizeString(body?.budget, 80);
+  const message = sanitizeString(body?.message, 2500);
 
   if (customerName.length < 2) {
     errors.customerName = 'Please enter your full name (at least 2 characters).';
@@ -82,11 +55,11 @@ function validateEnquiry(body: EnquiryPayload) {
   }
 
   if (Object.keys(errors).length > 0) {
-    return {valid: false as const, errors};
+    return {valid: false, errors};
   }
 
   return {
-    valid: true as const,
+    valid: true,
     errors: {},
     data: {
       customerName,
@@ -100,31 +73,31 @@ function validateEnquiry(body: EnquiryPayload) {
   };
 }
 
-async function readJsonBody(req: ApiRequest): Promise<EnquiryPayload> {
+async function readJsonBody(req) {
   if (req.body && typeof req.body === 'object') {
-    return req.body as EnquiryPayload;
+    return req.body;
   }
   if (typeof req.body === 'string') {
-    return JSON.parse(req.body) as EnquiryPayload;
+    return JSON.parse(req.body);
   }
 
-  const chunks: Buffer[] = [];
+  const chunks = [];
   for await (const chunk of req) {
     chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
   }
   const raw = Buffer.concat(chunks).toString('utf-8').trim();
   if (!raw) return {};
-  return JSON.parse(raw) as EnquiryPayload;
+  return JSON.parse(raw);
 }
 
-export default async function handler(req: ApiRequest, res: ServerResponse) {
+export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     sendJson(res, 405, {error: 'Method not allowed'});
     return;
   }
 
-  let body: EnquiryPayload;
+  let body;
   try {
     body = await readJsonBody(req);
   } catch {
@@ -142,7 +115,7 @@ export default async function handler(req: ApiRequest, res: ServerResponse) {
   }
 
   const referenceSuffix = crypto.randomBytes(3).toString('hex').toUpperCase();
-  const record: StoredEnquiry = {
+  const record = {
     id: `EE-${new Date().getFullYear()}-${referenceSuffix}`,
     ...validation.data,
     submittedAt: new Date().toISOString(),
@@ -150,7 +123,7 @@ export default async function handler(req: ApiRequest, res: ServerResponse) {
 
   try {
     const tmpFile = path.join('/tmp', 'elegant-event-enquiries.json');
-    let existing: StoredEnquiry[] = [];
+    let existing = [];
     try {
       const raw = await fs.readFile(tmpFile, 'utf-8');
       const parsed = JSON.parse(raw);
