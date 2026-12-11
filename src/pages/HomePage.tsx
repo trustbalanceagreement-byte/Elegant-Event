@@ -95,7 +95,7 @@ export function HomePage({onNavigate}: HomePageProps) {
               alt={currentHero.alt}
               title="Elegant Event"
               loading="eager"
-              className="w-full h-full object-cover object-[50%_30%]"
+              className={`w-full h-full object-cover ${currentHero.imageClass || 'object-[50%_30%]'}`}
             />
           </motion.div>
         </AnimatePresence>

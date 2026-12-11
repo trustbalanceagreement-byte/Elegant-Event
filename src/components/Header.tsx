@@ -1,9 +1,7 @@
 import {useEffect, useState} from 'react';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
-import {ArrowUpRight, Clock, MapPin, Phone, X} from 'lucide-react';
+import {ArrowUpRight, X} from 'lucide-react';
 import type {PageRoute} from '../types.ts';
-import {BRAND_INFO} from '../data/weddingData.ts';
-import {ResilientImage} from './ResilientImage.tsx';
 
 interface HeaderProps {
   currentRoute: PageRoute;
@@ -11,43 +9,21 @@ interface HeaderProps {
   isHeroLightText: boolean;
 }
 
-const NAV_ITEMS: {label: string; route: PageRoute; index: string; previewImg: string}[] = [
-  {
-    label: 'Home',
-    route: '/',
-    index: '01',
-    previewImg: '/assets/aistudio/1796987413592_0f25e1a7.jpg',
-  },
-  {
-    label: 'About Us',
-    route: '/about',
-    index: '02',
-    previewImg: '/assets/aistudio/1796987413555_3260a804.jpg',
-  },
-  {
-    label: 'Services',
-    route: '/services',
-    index: '03',
-    previewImg: '/assets/aistudio/1796987413562_7aec26c7.jpg',
-  },
-  {
-    label: 'Gallery',
-    route: '/gallery',
-    index: '04',
-    previewImg: '/assets/aistudio/1796987413598_fd008ae4.jpg',
-  },
-  {
-    label: 'Contact',
-    route: '/contact',
-    index: '05',
-    previewImg: '/assets/aistudio/1796987413580_18923fb6.jpg',
-  },
+const NAV_ITEMS: {
+  label: string;
+  route: PageRoute;
+  index: string;
+}[] = [
+  {label: 'Home', route: '/', index: '01'},
+  {label: 'About Us', route: '/about', index: '02'},
+  {label: 'Services', route: '/services', index: '03'},
+  {label: 'Gallery', route: '/gallery', index: '04'},
+  {label: 'Contact', route: '/contact', index: '05'},
 ];
 
 export function Header({currentRoute, onNavigate, isHeroLightText}: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [hoveredRoute, setHoveredRoute] = useState<PageRoute>(currentRoute);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
@@ -58,10 +34,6 @@ export function Header({currentRoute, onNavigate, isHeroLightText}: HeaderProps)
     window.addEventListener('scroll', handleScroll, {passive: true});
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  useEffect(() => {
-    setHoveredRoute(currentRoute);
-  }, [currentRoute]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -87,9 +59,6 @@ export function Header({currentRoute, onNavigate, isHeroLightText}: HeaderProps)
   };
 
   const overDark = isHeroLightText && !scrolled;
-
-  const activePreview =
-    NAV_ITEMS.find((item) => item.route === hoveredRoute)?.previewImg || NAV_ITEMS[0].previewImg;
 
   return (
     <>
@@ -189,7 +158,7 @@ export function Header({currentRoute, onNavigate, isHeroLightText}: HeaderProps)
         </div>
       </header>
 
-      {/* Animated Full-Screen / Panel Navigation */}
+      {/* Compact Floating Atelier Navigation Menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -199,105 +168,83 @@ export function Header({currentRoute, onNavigate, isHeroLightText}: HeaderProps)
             initial={prefersReduced ? {opacity: 1} : {opacity: 0}}
             animate={{opacity: 1}}
             exit={prefersReduced ? {opacity: 0} : {opacity: 0}}
-            transition={{duration: 0.3}}
-            className="fixed inset-0 z-50 bg-[#120F0E]/85 backdrop-blur-md flex justify-end"
+            transition={{duration: 0.2}}
+            className="fixed inset-0 z-50 bg-[#120F0E]/50 backdrop-blur-[2px] flex items-start justify-end p-4 sm:pt-5 sm:pr-8"
             onClick={() => setMenuOpen(false)}
           >
             <motion.div
-              initial={prefersReduced ? {x: 0} : {x: '100%'}}
-              animate={{x: 0}}
-              exit={prefersReduced ? {x: 0} : {x: '100%'}}
-              transition={{duration: 0.42, ease: [0.16, 1, 0.3, 1]}}
+              initial={prefersReduced ? {opacity: 1} : {opacity: 0, y: -10, scale: 0.97}}
+              animate={{opacity: 1, y: 0, scale: 1}}
+              exit={prefersReduced ? {opacity: 0} : {opacity: 0, y: -8, scale: 0.97}}
+              transition={{duration: 0.24, ease: [0.16, 1, 0.3, 1]}}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl h-full bg-gradient-to-br from-[#161110] via-[#1E1315] to-[#2E0B16] text-[#FBF9F5] border-l border-[#C6A25E]/25 flex flex-col justify-between overflow-y-auto"
+              className="w-full max-w-[330px] rounded-xl bg-[#FBF9F5] text-[#141110] border border-[#C6A25E]/40 shadow-[0_22px_56px_rgba(18,15,14,0.28)] overflow-hidden"
             >
-              {/* Top drawer bar */}
-              <div className="flex items-center justify-between px-6 sm:px-10 h-20 border-b border-[#C6A25E]/20 shrink-0">
-                <span className="font-serif text-2xl tracking-tight text-[#DFC48C]">
+              {/* Compact top bar */}
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#C6A25E]/20">
+                <span className="font-serif text-xl font-semibold tracking-tight text-[#141110]">
                   Elegant Event
                 </span>
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}
                   aria-label="Close navigation menu"
-                  className="inline-flex items-center justify-center w-11 h-11 rounded-md border border-[#DFC48C]/35 text-[#FBF9F5] hover:bg-[#DFC48C] hover:text-[#120F0E] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-md border border-[#C6A25E]/35 text-[#141110] hover:bg-[#4A1525] hover:text-[#FBF9F5] hover:border-[#4A1525] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A1525] transition-colors cursor-pointer"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Navigation links & preview */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 px-6 sm:px-10 py-8 sm:py-10 flex-1 items-center">
-                <nav className="md:col-span-7 flex flex-col gap-3">
-                  {NAV_ITEMS.map((item, idx) => {
+              {/* Compact navigation links & primary CTA */}
+              <div className="p-3.5">
+                <nav aria-label="Menu Navigation" className="flex flex-col gap-1">
+                  {NAV_ITEMS.map((item) => {
                     const active = currentRoute === item.route;
                     return (
-                      <motion.button
+                      <button
                         key={item.route}
                         type="button"
-                        initial={prefersReduced ? false : {opacity: 0, x: 24}}
-                        animate={{opacity: 1, x: 0}}
-                        transition={{delay: 0.08 + idx * 0.055, duration: 0.45, ease: [0.16, 1, 0.3, 1]}}
-                        onMouseEnter={() => setHoveredRoute(item.route)}
-                        onFocus={() => setHoveredRoute(item.route)}
+                        aria-current={active ? 'page' : undefined}
                         onClick={() => handleLinkClick(item.route)}
-                        className={`group flex items-baseline justify-between py-3 px-2 border-b border-[#C6A25E]/15 text-left transition-colors cursor-pointer ${
-                          active ? 'text-[#DFC48C]' : 'text-[#FBF9F5] hover:text-[#DFC48C]'
+                        className={`group flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A1525] cursor-pointer ${
+                          active
+                            ? 'bg-[#EFE7D8]/90 text-[#4A1525]'
+                            : 'text-[#141110] hover:bg-[#F3ECE0] hover:text-[#4A1525]'
                         }`}
                       >
-                        <span className="flex items-baseline gap-4">
-                          <span className="text-xs font-medium tracking-widest text-[#C6A25E] tabular-nums">
-                            {item.index}.
+                        <span className="flex items-baseline gap-3 min-w-0">
+                          <span className="text-[11px] font-semibold tracking-[0.14em] text-[#7D5E24] tabular-nums shrink-0">
+                            {item.index}
                           </span>
-                          <span className="font-serif text-3xl sm:text-4xl tracking-tight">
+                          <span
+                            className={`font-serif text-xl leading-snug tracking-tight ${
+                              active ? 'italic font-semibold' : 'font-medium group-hover:italic'
+                            }`}
+                          >
                             {item.label}
                           </span>
                         </span>
-                        <ArrowUpRight className="w-5 h-5 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                      </motion.button>
+                        <ArrowUpRight
+                          className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
+                            active
+                              ? 'text-[#4A1525]'
+                              : 'text-[#7D5E24]/70 group-hover:text-[#4A1525] group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                          }`}
+                        />
+                      </button>
                     );
                   })}
                 </nav>
 
-                <div className="hidden md:block md:col-span-5">
-                  <div className="relative aspect-[3/4] rounded-xl overflow-hidden border border-[#C6A25E]/30 shadow-2xl">
-                    <ResilientImage
-                      src={activePreview}
-                      alt="Elegant Event luxury wedding styling preview"
-                      title="Elegant Event"
-                      className="w-full h-full object-cover object-[50%_25%] transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#120F0E]/85 via-transparent to-transparent" />
-                    <div className="absolute bottom-5 left-5 right-5">
-                      <p className="text-xs tracking-[0.2em] text-[#DFC48C]">
-                        5.0 / 5.0 GOOGLE RATING
-                      </p>
-                      <p className="mt-1 font-serif text-xl text-[#FBF9F5]">
-                        Kalyani’s Luxury Wedding Atelier
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Drawer footer info */}
-              <div className="px-6 sm:px-10 py-6 border-t border-[#C6A25E]/20 bg-[#120F0E]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#FBF9F5]/80">
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                  <a
-                    href={BRAND_INFO.phoneHref}
-                    className="inline-flex items-center gap-2 text-[#DFC48C] hover:underline"
+                <div className="mt-3 pt-3 border-t border-[#C6A25E]/20">
+                  <button
+                    type="button"
+                    onClick={() => handleLinkClick('/contact')}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-[#4A1525] text-[#FBF9F5] hover:bg-[#2E0B16] text-xs font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A1525] cursor-pointer whitespace-nowrap"
                   >
-                    <Phone className="w-3.5 h-3.5" />
-                    <span>{BRAND_INFO.phoneDisplay}</span>
-                  </a>
-                  <span className="inline-flex items-center gap-2">
-                    <Clock className="w-3.5 h-3.5 text-[#C6A25E]" />
-                    <span>{BRAND_INFO.hours}</span>
-                  </span>
-                </div>
-                <div className="inline-flex items-start gap-2 text-[#FBF9F5]/70">
-                  <MapPin className="w-3.5 h-3.5 text-[#C6A25E] shrink-0 mt-0.5" />
-                  <span>{BRAND_INFO.shortAddress}</span>
+                    <span>Plan Your Wedding</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
             </motion.div>
