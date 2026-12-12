@@ -163,7 +163,7 @@ export function HomePage({onNavigate}: HomePageProps) {
       </section>
 
       {/* Editorial Marquee Strip */}
-      <div className="bg-[#4A1525] text-[#DFC48C] border-y border-[#C6A25E]/30 py-3 overflow-hidden">
+      <div className="bg-[#4A1525] text-[#FFFFFF] border-y border-[#C6A25E]/30 py-3 overflow-hidden">
         <div className="flex whitespace-nowrap animate-marquee text-xs tracking-[0.25em] uppercase">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center gap-8 pr-8">
